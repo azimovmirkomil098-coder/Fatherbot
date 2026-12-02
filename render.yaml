@@ -1,0 +1,19 @@
+# Render deployment template. Creating a Render service is a separate,
+# manual step and may incur hosting charges. This file does not deploy anything.
+services:
+  - type: web
+    name: botforge
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python botforge_bot.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DB_PATH
+        value: botforge.db
